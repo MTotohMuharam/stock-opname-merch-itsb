@@ -1,0 +1,13 @@
+tbody tr {
+    transition: all 0.2s ease-in-out;
+}
+
+button {
+    cursor: pointer;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}

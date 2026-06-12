@@ -14,7 +14,7 @@ function saveData() {
 // Fungsi Mendapatkan Teks Status Gudang untuk Laporan
 function getStatusText(stock) {
     if (stock === 0) return 'Habis Total';
-    if (stock < 10) return 'Kritis (Restock!)';
+    if (stock < 50) return 'Kritis (Restock!)';
     return 'Aman';
 }
 
@@ -23,7 +23,7 @@ function updateDOM() {
     // 1. Kalkulasi Statistik Dashboard
     const totalVarian = inventoryData.length;
     const totalStok = inventoryData.reduce((sum, item) => sum + item.stock, 0);
-    const totalKritis = inventoryData.filter(item => item.stock > 0 && item.stock < 10).length;
+    const totalKritis = inventoryData.filter(item => item.stock > 0 && item.stock < 50).length;
     const totalHabis = inventoryData.filter(item => item.stock === 0).length;
 
     // Tulis ke HTML Dashboard
@@ -47,7 +47,7 @@ function updateDOM() {
         if (item.stock === 0) {
             statusBadge = `<span class="bg-rose-100 text-rose-800 text-xs font-semibold px-2.5 py-0.5 rounded-sm">Habis total</span>`;
             rowBg = 'bg-rose-50/50';
-        } else if (item.stock < 10) {
+        } else if (item.stock < 50) {
             statusBadge = `<span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-0.5 rounded-sm">Kritis (Restock!)</span>`;
             rowBg = 'bg-amber-50/50';
         }

@@ -150,7 +150,7 @@ outForm.addEventListener('submit', function(e) {
     if (!product) return;
 
     if (product.stock < qty) {
-        alert(`Gagal, Tuan Muda! Sisa stok untuk "${product.name}" hanya tinggal ${product.stock} unit. Tidak mencukupi permintaan keluar (${qty} unit).`);
+        alert(`Gagal, Sisa stok untuk "${product.name}" hanya tinggal ${product.stock} unit. Tidak mencukupi permintaan keluar (${qty} unit).`);
         return;
     }
 
@@ -209,7 +209,7 @@ editForm.addEventListener('submit', function(e) {
 
 // Operasi 6: Hapus Produk
 function deleteProduct(id) {
-    if (confirm("Apakah Tuan Muda yakin ingin menghapus merchandise ini dari sistem?")) {
+    if (confirm("Apakah Anda yakin ingin menghapus merchandise ini dari sistem?")) {
         inventoryData = inventoryData.filter(p => p.id !== id);
         saveData();
         updateDOM();
@@ -219,7 +219,7 @@ function deleteProduct(id) {
 // Operasi 7: Unduh Laporan Stock Opname (.CSV)
 function downloadStockReport() {
     if (inventoryData.length === 0) {
-        alert("Gagal mengunduh, Tuan Muda. Belum ada data.");
+        alert("Gagal mengunduh. Belum ada data.");
         return;
     }
     let csvContent = "data:text/csv;charset=utf-8,";

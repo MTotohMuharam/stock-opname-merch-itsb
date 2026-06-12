@@ -103,7 +103,7 @@ function adjustStock(id, amount) {
     const product = inventoryData.find(p => p.id === id);
     if (product) {
         if (product.stock + amount < 0) {
-            alert(`Gagal, Tuan Muda! Stok "${product.name}" sudah kosong.`);
+            alert(`Gagal, Stok "${product.name}" sudah kosong.`);
             return;
         }
         product.stock += amount;
@@ -148,7 +148,7 @@ editForm.addEventListener('submit', function(e) {
 
 // Operasi 6: Hapus Produk dari List
 function deleteProduct(id) {
-    if (confirm("Apakah Tuan Muda yakin ingin menghapus merchandise ini dari sistem?")) {
+    if (confirm("Apakah Anda yakin ingin menghapus merchandise ini dari sistem?")) {
         inventoryData = inventoryData.filter(p => p.id !== id);
         saveData(); // Amankan data
         updateDOM();
@@ -158,7 +158,7 @@ function deleteProduct(id) {
 // OPERASI 7: FITUR BARU - UNDUH LAPORAN STOCK OPNAME (.CSV)
 function downloadStockReport() {
     if (inventoryData.length === 0) {
-        alert("Gagal mengunduh, Tuan Muda. Belum ada data barang di dalam gudang.");
+        alert("Gagal mengunduh. Belum ada data barang di dalam gudang.");
         return;
     }
 
